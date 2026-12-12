@@ -1,0 +1,37 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  A00000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = A00000000000000000000010; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A00000000000000000000002; productRefGroup = A00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000020,);};
+  A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000003, A00000000000000000000004,); sourceTree = "<group>";};
+  A00000000000000000000003 = {isa = PBXGroup; path = Noxis; sourceTree = "<group>"; children = (A00000000000000000000011,A00000000000000000000012,A00000000000000000000013,A00000000000000000000014,A00000000000000000000015,A00000000000000000000016,A00000000000000000000017,A00000000000000000000018,);};
+  A00000000000000000000004 = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (A00000000000000000000021,);};
+  A00000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000030,A00000000000000000000031,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A00000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoxisApp.swift; sourceTree = "<group>";};
+  A00000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoxisStore.swift; sourceTree = "<group>";};
+  A00000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>";};
+  A00000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsView.swift; sourceTree = "<group>";};
+  A00000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpapersView.swift; sourceTree = "<group>";};
+  A00000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasscodeView.swift; sourceTree = "<group>";};
+  A00000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemView.swift; sourceTree = "<group>";};
+  A00000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+  A00000000000000000000020 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000032; buildPhases = (A00000000000000000000040,A00000000000000000000041,A00000000000000000000042,); buildRules = (); dependencies = (); name = Noxis; productName = Noxis; productReference = A00000000000000000000021; productType = "com.apple.product-type.application";};
+  A00000000000000000000021 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Noxis.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  A00000000000000000000040 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000050,A00000000000000000000051,A00000000000000000000052,A00000000000000000000053,A00000000000000000000054,A00000000000000000000055,A00000000000000000000056,); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000041 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000042 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000050 = {isa = PBXBuildFile; fileRef = A00000000000000000000011;};
+  A00000000000000000000051 = {isa = PBXBuildFile; fileRef = A00000000000000000000012;};
+  A00000000000000000000052 = {isa = PBXBuildFile; fileRef = A00000000000000000000013;};
+  A00000000000000000000053 = {isa = PBXBuildFile; fileRef = A00000000000000000000014;};
+  A00000000000000000000054 = {isa = PBXBuildFile; fileRef = A00000000000000000000015;};
+  A00000000000000000000055 = {isa = PBXBuildFile; fileRef = A00000000000000000000016;};
+  A00000000000000000000056 = {isa = PBXBuildFile; fileRef = A00000000000000000000017;};
+  A00000000000000000000030 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Noxis/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = dev.kyuuriq.noxis; PRODUCT_NAME = Noxis; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug;};
+  A00000000000000000000031 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Noxis/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = dev.kyuuriq.noxis; PRODUCT_NAME = Noxis; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release;};
+  A00000000000000000000032 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000030,A00000000000000000000031,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ };
+ rootObject = A00000000000000000000001;
+}
