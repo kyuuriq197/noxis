@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     name: Build iOS IPA
-    runs-on: macos-latest
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout repository
@@ -33,10 +33,17 @@ jobs:
         run: |
           xcodebuild \
             -project Noxis.xcodeproj \
-            -target Noxis \
+            -scheme Noxis \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
+            SWIFT_OPTIMIZATION_LEVEL=-Osize \
+            SWIFT_COMPILATION_MODE=wholemodule \
+            DEAD_CODE_STRIPPING=YES \
+            STRIP_INSTALLED_PRODUCT=YES \
+            STRIP_STYLE=all \
+            DEBUG_INFORMATION_FORMAT=dwarf \
             CODE_SIGNING_ALLOWED=NO \
             build
 
@@ -44,7 +51,17 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Noxis.app Payload/
-          zip -qry Noxis-unsigned.ipa Payload
+          zip -X -qry Noxis-unsigned.ipa Payload
+
+      - name: Check IPA size
+        run: |
+          ipa_size=$(stat -f%z Noxis-unsigned.ipa)
+          max_size=$((400 * 1024))
+          echo "IPA size: $ipa_size bytes"
+          if [ "$ipa_size" -gt "$max_size" ]; then
+            echo "::error::IPA is larger than 400 KiB ($ipa_size bytes)"
+            exit 1
+          fi
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4

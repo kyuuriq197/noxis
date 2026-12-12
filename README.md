@@ -10,6 +10,7 @@ SwiftUI iOS app starter, intended for building through GitHub Actions.
 - Theme and accent selection.
 - About section: `Noxis by kyuuriq197`, Telegram `@kyuuriq`.
 - GitHub Actions workflow builds an **unsigned** IPA artifact.
+- The workflow uses an Intel macOS runner and rejects IPA files larger than 400 KiB.
 
 ## Build
 1. Create a GitHub repository.
@@ -25,5 +26,5 @@ iOS does not provide third-party apps a public API for silently setting system w
 An unsigned IPA is not directly installable without an appropriate signing workflow.
 
 ## Requirements
-- Xcode 16 or newer (GitHub runner uses `macos-latest`)
+- Xcode 16 or newer (GitHub runner uses Intel `macos-15-intel`; app target is arm64)
 - iOS deployment target: 17.0
