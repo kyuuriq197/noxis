@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       certificate:
-        description: "Certificate type"
+        description: "unsigned is not installable directly; choose a signing certificate for device installation"
         required: true
         default: unsigned
         type: choice
@@ -168,7 +168,7 @@ jobs:
 
           xcodebuild archive \
             -project Noxis.xcodeproj \
-            -target Noxis \
+            -scheme Noxis \
             -configuration Release \
             -sdk iphoneos \
             -archivePath build/Noxis.xcarchive \
@@ -185,7 +185,22 @@ jobs:
             -exportPath out \
             -exportOptionsPlist export-options.plist
 
-          mv out/Noxis.ipa "Noxis-$CERTIFICATE_TYPE.ipa"
+          IPA_PATH=$(find out -maxdepth 1 -name '*.ipa' -type f -print -quit)
+          if [[ -z "$IPA_PATH" ]]; then
+            echo "Xcode did not export an IPA"
+            exit 1
+          fi
+
+          unzip -tq "$IPA_PATH"
+          VERIFY_DIR=$(mktemp -d)
+          unzip -q "$IPA_PATH" -d "$VERIFY_DIR"
+          APP_PATH="$VERIFY_DIR/Payload/Noxis.app"
+          if [[ ! -d "$APP_PATH" || ! -f "$APP_PATH/embedded.mobileprovision" ]]; then
+            echo "Exported IPA is missing Payload/Noxis.app or its provisioning profile"
+            exit 1
+          fi
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+          mv "$IPA_PATH" "Noxis-$CERTIFICATE_TYPE.ipa"
 
       - name: Upload unsigned IPA
         if: env.CERTIFICATE_TYPE == 'unsigned'
