@@ -33,9 +33,10 @@ jobs:
         run: |
           xcodebuild \
             -project Noxis.xcodeproj \
-            -target Noxis \
+            -scheme Noxis \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             -arch arm64 \
             SWIFT_OPTIMIZATION_LEVEL=-Osize \
