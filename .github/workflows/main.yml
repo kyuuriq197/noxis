@@ -129,7 +129,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
           mkdir -p Payload
-          APP_PATH=$(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Build/Products/Release-iphoneos/Noxis.app" -print -quit)
+          APP_PATH=$(
+            find \
+              build/Release-iphoneos \
+              build/Build/Products/Release-iphoneos \
+              "$HOME/Library/Developer/Xcode/DerivedData" \
+              -path "*/Noxis.app" -type d -print -quit 2>/dev/null
+          )
           if [[ -z "$APP_PATH" ]]; then
             echo "Noxis.app was not produced"
             exit 1
