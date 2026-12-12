@@ -38,7 +38,6 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
-            -arch arm64 \
             SWIFT_OPTIMIZATION_LEVEL=-Osize \
             SWIFT_COMPILATION_MODE=wholemodule \
             DEAD_CODE_STRIPPING=YES \
